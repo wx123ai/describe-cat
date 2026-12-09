@@ -37,6 +37,12 @@ def main() -> int:
     if out_path.read_bytes() != data:
         print("written entry.txt does not match the text", file=sys.stderr)
         return 1
+    # Read-back gate: the stored text must still pass the competition
+    # gate on its own — one line, 1-200 characters, no stray whitespace.
+    stored = out_path.read_text(encoding="utf-8")
+    if not 1 <= len(stored) <= 200 or "\n" in stored or stored != stored.strip():
+        print("stored entry.txt fails the gate on read-back", file=sys.stderr)
+        return 1
     print(f"wrote {out_path} ({len(TEXT)} characters)")
     return 0
 

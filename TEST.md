@@ -21,8 +21,10 @@ Both runs printed `wrote /tmp/out-cat-N/entry.txt (140 characters)`.
 `cmp` stays quiet: the two outputs are byte-identical. `main.py`
 writes a fixed string only — no clock, no random numbers, no
 downloads — so the same source always yields the same text. After
-writing, `main.py` reads the file back and compares it with the
-entry, failing loudly if the bytes on disk differ.
+writing, `main.py` reads the file back, compares it with the entry
+byte for byte, and re-checks the gate (one line, 1–200 characters,
+no leading or trailing whitespace) on the stored text, failing
+loudly if anything differs.
 
 ## Gate
 
